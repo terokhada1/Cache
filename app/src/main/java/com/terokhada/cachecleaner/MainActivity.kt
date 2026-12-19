@@ -50,6 +50,7 @@ class MainActivity : Activity() {
     private fun updateCount() { status.text = "Selected apps: ${selected().size}\nAuto clean interval: 10 minutes\nRoot permission must be granted when prompted." }
     private fun startCleaner() {
         if (selected().isEmpty()) { status.text = "Please choose at least one app first."; return }
+        prefs.edit().putBoolean("auto_enabled", true).apply()
         val i = Intent(this, CleanerService::class.java)
         if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(i) else startService(i)
         status.text = "Auto cleaner started. It checks every 10 minutes while Android keeps the service running."
